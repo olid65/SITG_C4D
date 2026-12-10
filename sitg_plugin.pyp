@@ -18,6 +18,7 @@ from libs import importJeuDonneesMaquette
 from libs import extracteurWeb
 from libs import activeTexture
 from libs import importRaster
+from libs import exportWorldFile
 from libs import importMNT
 from libs import import3DS
 from libs import importArbresSSIG
@@ -81,6 +82,10 @@ SITG_EXTRACTEUR_WEB_HLP    = 1202
 
 SITG_ACTIVETEXTURE_NOM     = 1301
 SITG_ACTIVETEXTURE_HLP     = 1302
+
+SITG_EXPORT_WORLD_FILE_ID = 1076120
+SITG_EXPORT_WORLD_FILE_NOM = 1503
+SITG_EXPORT_WORLD_FILE_HLP = 1504
 
 SITG_IMPORT_RASTER_NOM     = 1501
 SITG_IMPORT_RASTER_HLP     = 1502
@@ -187,15 +192,20 @@ if __name__=='__main__':
 
     c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_MNT_ID, str = "#$06" + txt(SITG_IMPORT_MNT_MNT), info = 0, help = txt(SITG_IMPORT_MNT_HLP), dat = SITGCommand(importMNT.main), icon = icone("asc.tif"))
     c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_RASTER_ID, str = "#$07" + txt(SITG_IMPORT_RASTER_NOM), info = 0, help = txt(SITG_IMPORT_RASTER_HLP), dat = SITGCommand(importRaster.main), icon = icone("wld.tif"))
-    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_ARBRES_SSIG_ID, str = "#$08" + txt(SITG_IMPORT_ARBRES_SSIG_NOM), info = 0, help = txt(SITG_IMPORT_ARBRES_SSIG_HLP), dat = SITGCommand(partial(importArbresSSIG.main, TREE_LIBRARY)), icon = icone("arbresSSIG.tif"))
-    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_3DS_ID, str = "#$09" + txt(SITG_IMPORT_3DS_NOM), info = 0, help = txt(SITG_IMPORT_3DS_HLP), dat = SITGCommand(import3DS.main), icon = icone("3ds.tif"))
+
+    c4d.plugins.RegisterCommandPlugin(
+        id=SITG_EXPORT_WORLD_FILE_ID, str="#$08" + txt(SITG_EXPORT_WORLD_FILE_NOM),
+        info=0, help=txt(SITG_EXPORT_WORLD_FILE_HLP),
+        dat=SITGCommand(exportWorldFile.main), icon=icone("wld.tif"))
+    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_ARBRES_SSIG_ID, str = "#$09" + txt(SITG_IMPORT_ARBRES_SSIG_NOM), info = 0, help = txt(SITG_IMPORT_ARBRES_SSIG_HLP), dat = SITGCommand(partial(importArbresSSIG.main, TREE_LIBRARY)), icon = icone("arbresSSIG.tif"))
+    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_3DS_ID, str = "#$10" + txt(SITG_IMPORT_3DS_NOM), info = 0, help = txt(SITG_IMPORT_3DS_HLP), dat = SITGCommand(import3DS.main), icon = icone("3ds.tif"))
     ##################
-    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_OA_BR_ID, str="#$10" + txt(SITG_IMPORT_OA_BR_NOM), info=0,
+    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_OA_BR_ID, str="#$11" + txt(SITG_IMPORT_OA_BR_NOM), info=0,
                                       help=txt(SITG_IMPORT_OA_BR_HLP), dat=SITGCommand(import_ouvrages_art_et_bat_remarquables.main), icon=icone("3ds.tif"))
     ########################
-    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_BATI_SWISSTOPO_ID, str="#$11" + txt(SITG_IMPORT_BATI_SWISSTOPO_NOM), info=0,
+    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_BATI_SWISSTOPO_ID, str="#$12" + txt(SITG_IMPORT_BATI_SWISSTOPO_NOM), info=0,
                                       help=txt(SITG_IMPORT_BATI_SWISSTOPO_HLP), dat=SITGCommand(import_SwissBuildings3D.main), icon=icone("shp.tif"))
-    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_SHAPE_ID, str = "#$12" + txt(SITG_IMPORT_SHAPE_NOM), info = 0, help = txt(SITG_IMPORT_SHAPE_HLP), dat = SITGCommand(importShapefile.main), icon = icone("shp.tif"))
+    c4d.plugins.RegisterCommandPlugin(id=SITG_IMPORT_SHAPE_ID, str = "#$13" + txt(SITG_IMPORT_SHAPE_NOM), info = 0, help = txt(SITG_IMPORT_SHAPE_HLP), dat = SITGCommand(importShapefile.main), icon = icone("shp.tif"))
 
 
     c4d.plugins.RegisterCommandPlugin(id=SITG_SEPARATOR_02, str = "#$15--", info = 0, help = "", dat = SITG(), icon = None)

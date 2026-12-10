@@ -70,4 +70,7 @@ STRINGTABLE
     SITG_IMPORT_OA_BR_NOM           "Importer des ouvrages d'art et des b\u00E2timents remarquables";
     SITG_IMPORT_OA_BR_HLP           "S\u00E9lectionner le dossier contenant les dossiers des ouvrages et/ou des u00E2timents";
 
+    SITG_EXPORT_WORLD_FILE_NOM "g\u00e9or\u00e9f\u00e9rencer une image cal\u00e9e";
+    SITG_EXPORT_WORLD_FILE_HLP "Cr\u00e9e un fichier ESRI .wld \u00e0 c\u00f4t\u00e9 de l\u2019image du rectangle s\u00e9lectionn\u00e9, \u00e0 partir de l\u2019origine du document.";
+
 }
